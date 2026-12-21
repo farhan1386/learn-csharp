@@ -9,7 +9,7 @@ A structured, hands-on C# and .NET reference repository designed for mastering m
 | Phase / Project | Focus Area | Key Topics Covered |
 | :--- | :--- | :--- |
 | **`Basic`** | Language Fundamentals | Data Types, Operators, Control Flow, Loops, Jump Statements, Keywords & Core Language Mechanics |
-| **`Intermediate`** | Object-Oriented Programming & Data | Classes, Encapsulation, Inheritance, Polymorphism, Method Hiding, Interfaces, Composition, Structs, Enums, Records, Generics, Collections & LINQ |
+| **`Intermediate`** | Object-Oriented Programming & Custom Types | Classes, Encapsulation, Inheritance, Polymorphism, Method Hiding, Interfaces, Composition, Structs, Enums & Records |
 | **`Advanced`** | Collections, Functional C# & LINQ | Null Safety, `StringBuilder`, Generic Collections, `IEnumerable`/`IQueryable`, Generics, Exceptions, Delegates, Lambdas & LINQ |
 | **`SolidPrinciples`** | Clean Software Design | Single Responsibility (SRP), Open/Closed (OCP), Liskov Substitution (LSP), Interface Segregation (ISP), Dependency Inversion (DIP), Diagnostics & Pragmatism |
 | **`DesignPatterns`** | Reusable Architectural Solutions | Creational (`Singleton`, `Simple Factory`, `Factory Method`, `Abstract Factory`, `Builder`), Structural (`Adapter`, `Facade`, `Decorator`) & Behavioral (`Observer`, `Strategy`) |
@@ -33,7 +33,6 @@ A structured, hands-on C# and .NET reference repository designed for mastering m
    * [2.3 Inheritance & Polymorphism (`03_InheritanceAndPolymorphism`)](#23-inheritance--polymorphism-03_inheritanceandpolymorphism)
    * [2.4 Interfaces & Abstract Classes (`04_InterfacesAndAbstractClasses`)](#24-interfaces--abstract-classes-04_interfacesandabstractclasses)
    * [2.5 Static & Custom Types (`05_StaticAndCustomTypes`)](#25-static--custom-types-05_staticandcustomtypes)
-   * [2.6 Collections, Error Handling & LINQ](#26-collections-error-handling--linq)
 3. [Phase 3: Advanced C# Programming (`Advanced`)](#-phase-3-advanced-c-programming-advanced)
    * [3.1 Null Safety & String Optimization (`01_NullSafetyAndStrings`)](#31-null-safety--string-optimization-01_nullsafetyandstrings)
    * [3.2 Collections & Core Interfaces (`02_CollectionsAndInterfaces`)](#32-collections--core-interfaces-02_collectionsandinterfaces)
@@ -799,7 +798,7 @@ In C#, keywords are predefined words carrying special meaning for the compiler a
 
 # 📘 Phase 2: Intermediate C# Programming (`Intermediate`)
 
-The **`Intermediate`** project transitions from procedural syntax to Object-Oriented Programming (OOP), data encapsulation, runtime polymorphism, custom value types, and collection pipelines—organized into five modular topic directories (`01_ClassesAndObjects` through `05_StaticAndCustomTypes`) with clean `PascalCase` classes.
+The **`Intermediate`** project transitions from procedural syntax to Object-Oriented Programming (OOP), data encapsulation, runtime polymorphism, and custom types—organized into five modular topic directories (`01_ClassesAndObjects` through `05_StaticAndCustomTypes`) with clean `PascalCase` classes.
 
 ### 📂 `Intermediate` Project Folder Map
 ```text
@@ -810,7 +809,6 @@ Intermediate/
 ├── 03_InheritanceAndPolymorphism/       # Base/derived hierarchies, overloading, overriding & method hiding
 ├── 04_InterfacesAndAbstractClasses/     # Partial abstract templates, interfaces & composition over inheritance
 └── 05_StaticAndCustomTypes/             # Static utility members, value-type structs, enums & immutable records
-
 ```
 
 ---
@@ -822,88 +820,10 @@ Intermediate/
   * `01_ClassesAndObjects/AccessModifiers.cs`
   * `01_ClassesAndObjects/Properties.cs`
 
-### 1. Classes, Objects & Constructors
-
-* **Class:** A blueprint used to create objects with similar properties and behaviors.
-* **Object:** An instance of a class allocated in memory.
-* **Constructors:** Special initialization methods sharing the exact name of the class with no return type, automatically called when an object is instantiated. Supports overloading across distinct parameter signatures.
-* **Constraints:** Constructors cannot be `virtual` or `abstract`. Only a parameterless class-level constructor can be `static`.
-
-#### Types of Constructors
-1. **Default Constructor:** Takes no arguments. If omitted, the C# compiler automatically generates one that initializes fields to their standard default values.
-2. **Parameterized Constructor:** Accepts one or more parameters to initialize an object's fields with custom values upon instantiation.
-3. **Copy Constructor:** Initializes a new object instance by copying the member values from an existing object of the same class.
-4. **Private Constructor:** Marked with `private` to prevent external classes from instantiating the class directly (commonly used in Singleton patterns and static utility classes).
-5. **Static Constructor:** A special class-level constructor used to initialize `static` fields or execute one-time setup logic before the first instance is created or any static member is accessed.
-
-```csharp
-public class Employee
-{
-    public string Name { get; set; }
-    public static string CompanyName;
-
-    // 1. Static Constructor (runs once per type)
-    static Employee()
-    {
-        CompanyName = "TechCorp Global";
-    }
-
-    // 2. Default Constructor
-    public Employee()
-    {
-        Name = "Unassigned";
-    }
-
-    // 3. Parameterized Constructor
-    public Employee(string name)
-    {
-        Name = name;
-    }
-
-    // 4. Copy Constructor
-    public Employee(Employee existingEmployee)
-    {
-        Name = existingEmployee.Name;
-    }
-}
-```
-
-### 2. Access Modifiers & Properties
-
-* **Access Modifiers:** Keywords that establish visibility and accessibility boundary rules across code files and compiled assemblies:
-  * **`public`:** Exposed with zero restrictions; accessible by any external class, assembly, or project.
-  * **`private`:** Completely restricted; visible and modifiable only within the declaring class.
-  * **`protected`:** Accessible within the declaring class and inherited by derived child classes.
-  * **`internal`:** Accessible only by classes compiled inside the exact same assembly project.
-  * **`protected internal`:** Accessible anywhere within the same assembly project, OR by derived child classes located in external assemblies.
-  * **`private protected`:** Accessible strictly within the declaring class and derived child classes located inside the exact same assembly project.
-* **Properties (Encapsulation):** Language wrappers that shield private backing fields from direct mutation while exposing them safely:
-  * **Getters (`get`):** Executed when the property is read, allowing values to be computed or formatted before leaving the object.
-  * **Setters (`set`):** Executed when data is written, enforcing validation rules to prevent invalid states.
-
-```csharp
-public class BankAccount
-{
-    private decimal _balance;
-
-    public decimal Balance
-    {
-        get => _balance;
-        private set
-        {
-            if (value >= 0)
-            {
-                _balance = value;
-            }
-        }
-    }
-
-    public void Deposit(decimal amount)
-    {
-        if (amount > 0) Balance += amount;
-    }
-}
-```
+* **Class & Object:** A class is a blueprint defining properties and behaviors; an object is an instance allocated in memory.
+* **Constructors:** Special initialization methods (`Default`, `Parameterized`, `Copy`, `Private`, `Static`, and `: this()` chaining) invoked when creating instances.
+* **Access Modifiers:** Visibility rules across classes and assemblies (`public`, `private`, `protected`, `internal`, `protected internal`, `private protected`).
+* **Properties:** Encapsulated wrappers (`get`, `set`, `init`, `required`) protecting private backing fields with validation rules.
 
 ---
 
@@ -912,8 +832,8 @@ public class BankAccount
   * `02_EncapsulationAndAbstraction/Abstraction.cs`
   * `02_EncapsulationAndAbstraction/Encapsulation.cs`
 
-* **Encapsulation (Data Hiding):** Bundling data (fields) and methods into a single unit while restricting direct operational access to internal states, ensuring objects remain sovereign over their own data integrity.
-* **Abstraction:** The strategic architectural practice of hiding complex background implementation mechanics and exposing only clean, essential functionality contracts to the caller.
+* **Encapsulation (Data Hiding):** Bundling data and methods into a single unit while restricting direct access to internal state.
+* **Abstraction:** Hiding complex background implementation details and exposing only clean, essential functionality contracts to the consumer.
 
 ---
 
@@ -925,10 +845,12 @@ public class BankAccount
   * `03_InheritanceAndPolymorphism/MethodOverriding.cs`
   * `03_InheritanceAndPolymorphism/MethodHiding.cs`
 
-* **Inheritance (`:`):** A mechanism where a derived child class acquires the non-private fields, properties, and methods of a base parent class, promoting code reuse and allowing parent constructors to be invoked via `base()`.
-* **Method Overloading (Compile-Time Polymorphism):** Defining multiple methods with the exact same name within a class using distinct parameter types, counts, or orders.
-* **Method Overriding (Runtime Polymorphism):** Specializing an inherited `virtual` or `abstract` base method in a derived class using `override` so calls dispatch dynamically based on the actual runtime object type.
-* **Method Hiding (`new`):** Concealing an inherited non-virtual base method with a new implementation in a derived class; resolved at compile time based on the variable's reference type rather than the runtime object type.
+* **Inheritance (`:` & `base`):** Allows a derived child class to acquire accessible members from a base parent class, promoting reuse and supporting `sealed` restrictions.
+* **Method Overloading (Compile-Time Polymorphism):** Multiple methods sharing the same name with different parameter counts, types, or orders.
+* **Method Overriding (Runtime Polymorphism):** Replacing or extending an inherited `virtual` or `abstract` method using `override` so calls dispatch dynamically at runtime.
+* **Method Hiding (`new`):** Concealing an inherited non-virtual base member; resolved at compile time based on the variable's reference type.
+
+---
 
 ## 2.4 Interfaces & Abstract Classes (`04_InterfacesAndAbstractClasses`)
 * 📄 **Source Files:**
@@ -936,9 +858,11 @@ public class BankAccount
   * `04_InterfacesAndAbstractClasses/InterfaceBasic.cs`
   * `04_InterfacesAndAbstractClasses/CompositionOverInheritance.cs`
 
-* **Abstract Class (`abstract`):** Serves as a partial base template that cannot be instantiated directly (`new`). Mixes shared concrete methods and fields with unimplemented `abstract` methods that derived subclasses are forced to override.
-* **Interface (`interface`):** Defines a pure behavioral contract without instance fields. Classes and structs can implement multiple interfaces simultaneously, and explicit interface implementation resolves method name collisions.
-* **Composition Over Inheritance ("Has-A" vs. "Is-A"):** Building complex functionality by injecting focused interface dependencies (`IBillingGateway`, `IReceiptNotifier`) into a class constructor rather than creating rigid, deep inheritance hierarchies.
+* **Abstract Class (`abstract`):** Partial base template combining shared concrete code and state with unimplemented `abstract` methods that derived classes must override.
+* **Interface (`interface`):** Pure behavioral contract without instance fields, enabling multiple capability inheritance (`can-do` relationships).
+* **Composition Over Inheritance (`Has-A` vs. `Is-A`):** Injecting focused interface dependencies into a class constructor instead of building rigid inheritance hierarchies.
+
+---
 
 ## 2.5 Static & Custom Types (`05_StaticAndCustomTypes`)
 * 📄 **Source Files:**
@@ -946,41 +870,10 @@ public class BankAccount
   * `05_StaticAndCustomTypes/StructsAndEnums.cs`
   * `05_StaticAndCustomTypes/Records.cs`
 
-* **Static Members (`static`):** Belong directly to the type rather than an object instance—ideal for stateless helper methods, shared counters, and configuration utilities.
-* **Structs (`struct`):** Lightweight value types allocated on the Stack (or inline within containing objects), copying data by value to minimize heap allocations and Garbage Collection overhead.
-* **Enums (`enum`):** Strongly-typed sets of named integral constants that replace magic numbers and improve code readability.
-* **Records (`record`):** Immutable reference (or value) data models featuring automatic value-based equality, readable `ToString()` formatting, and non-destructive copying via `with` expressions.
-
-## 2.6 Collections, Error Handling & LINQ
-
-### 1. Memory Optimization & Null Safety
-* **`StringBuilder`:** Mutable character buffer preventing repeated heap string allocations inside loops.
-* **Null Safety (`T?`, `?.`, `??`):** Nullable value/reference types, null-conditional short-circuiting, and null-coalescing fallbacks.
-
-### 2. Dynamic Data Structures & Fast Lookups
-* **`List<T>`:** Auto-resizing contiguous generic collection for dynamic ordered sequences.
-* **`Dictionary<TKey, TValue>`:** Hash-table collection providing $O(1)$ average-time key-value lookups.
-
-### 3. Linear Pipelines & Type Reusability
-* **`Queue<T>` (FIFO) & `Stack<T>` (LIFO):** Specialized linear processing collections for task scheduling and undo/backtracking pipelines.
-* **Generics (`<T>`):** Type-safe parameterized classes and methods (`where T : class`, `new()`) that eliminate value-type boxing overhead.
-
-### 4. Defensive Error Handling & Custom Exceptions
-* **`try-catch-finally` & Custom Exceptions:** Structured exception interception, deterministic cleanup in `finally`, and domain-specific exception classes inheriting from `System.Exception`.
-
-### 5. Delegates & Anonymous Inline Logic
-* **Delegates (`Action`, `Func`, `Predicate`) & Lambdas (`=>`):** Type-safe function pointers and concise inline expressions powering callbacks and LINQ predicates.
-
-### 6. Language Integrated Query (LINQ)
-* **Fluent Method Syntax & Query Syntax:** Declarative filtering, sorting, grouping, and projection using `.Where()`, `.OrderBy()`, `.Select()`, `.GroupBy()`, and SQL-like query expressions.
-
-```csharp
-var highEarners = employees
-    .Where(e => e.Salary >= 90000)
-    .OrderByDescending(e => e.Salary)
-    .Select(e => new { e.Name, e.Department });
-```
----
+* **Static Members (`static`):** Type-level utilities, shared counters, and static constructors initialized once per class lifetime.
+* **Structs (`struct` / `readonly struct`):** Lightweight value types stored on the Stack or inline, copied by value to reduce heap allocations.
+* **Enums (`enum`):** Strongly-typed named integral constants replacing magic numbers.
+* **Records (`record`):** Immutable data models with built-in value-based equality, readable `ToString()`, and non-destructive `with` mutation.
 
 # 📙 Phase 3: Advanced C# Programming (`Advanced`)
 
