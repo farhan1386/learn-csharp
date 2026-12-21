@@ -9,7 +9,7 @@ A structured, hands-on C# and .NET reference repository designed for mastering m
 | Phase / Project | Focus Area | Key Topics Covered |
 | :--- | :--- | :--- |
 | **`Basic`** | Language Fundamentals | Data Types, Operators, Control Flow, Loops, Jump Statements, Keywords & Core Language Mechanics |
-| **`Intermediate`** | Object-Oriented Programming & Data | Classes, Encapsulation, Inheritance, Polymorphism, Interfaces, Structs, Enums, Generics, Collections & LINQ |
+| **`Intermediate`** | Object-Oriented Programming & Data | Classes, Encapsulation, Inheritance, Polymorphism, Method Hiding, Interfaces, Composition, Structs, Enums, Records, Generics, Collections & LINQ |
 | **`Advanced`** | Collections, Functional C# & LINQ | Null Safety, `StringBuilder`, Generic Collections, `IEnumerable`/`IQueryable`, Generics, Exceptions, Delegates, Lambdas & LINQ |
 | **`SolidPrinciples`** | Clean Software Design | Single Responsibility (SRP), Open/Closed (OCP), Liskov Substitution (LSP), Interface Segregation (ISP), Dependency Inversion (DIP), Diagnostics & Pragmatism |
 | **`DesignPatterns`** | Reusable Architectural Solutions | Creational (`Singleton`, `Simple Factory`, `Factory Method`, `Abstract Factory`, `Builder`), Structural (`Adapter`, `Facade`, `Decorator`) & Behavioral (`Observer`, `Strategy`) |
@@ -807,9 +807,10 @@ Intermediate/
 ├── Program.cs                           # Interactive OOP topic menu runner
 ├── 01_ClassesAndObjects/                # Blueprints, instances, constructors, access modifiers & properties
 ├── 02_EncapsulationAndAbstraction/      # Data hiding & high-level behavioral contracts
-├── 03_InheritanceAndPolymorphism/       # Base/derived hierarchies, method overloading & runtime overriding
-├── 04_InterfacesAndAbstractClasses/     # Partial abstract templates & multi-interface contracts
-└── 05_StaticAndCustomTypes/             # Static utility members, value-type structs & enums
+├── 03_InheritanceAndPolymorphism/       # Base/derived hierarchies, overloading, overriding & method hiding
+├── 04_InterfacesAndAbstractClasses/     # Partial abstract templates, interfaces & composition over inheritance
+└── 05_StaticAndCustomTypes/             # Static utility members, value-type structs, enums & immutable records
+
 ```
 
 ---
@@ -922,79 +923,33 @@ public class BankAccount
   * `03_InheritanceAndPolymorphism/Polymorphism.cs`
   * `03_InheritanceAndPolymorphism/MethodOverloading.cs`
   * `03_InheritanceAndPolymorphism/MethodOverriding.cs`
+  * `03_InheritanceAndPolymorphism/MethodHiding.cs`
 
 * **Inheritance (`:`):** A mechanism where a derived child class acquires the non-private fields, properties, and methods of a base parent class, promoting code reuse and allowing parent constructors to be invoked via `base()`.
 * **Method Overloading (Compile-Time Polymorphism):** Defining multiple methods with the exact same name within a class using distinct parameter types, counts, or orders.
 * **Method Overriding (Runtime Polymorphism):** Specializing an inherited `virtual` or `abstract` base method in a derived class using `override` so calls dispatch dynamically based on the actual runtime object type.
-
-```csharp
-public class Vehicle
-{
-    public string Brand { get; }
-    public Vehicle(string brand) => Brand = brand;
-    public virtual void Drive() => Console.WriteLine($"{Brand} vehicle is moving.");
-}
-
-public class ElectricCar : Vehicle
-{
-    public ElectricCar(string brand) : base(brand) { }
-    public override void Drive() => Console.WriteLine($"{Brand} electric car is gliding silently.");
-}
-```
----
+* **Method Hiding (`new`):** Concealing an inherited non-virtual base method with a new implementation in a derived class; resolved at compile time based on the variable's reference type rather than the runtime object type.
 
 ## 2.4 Interfaces & Abstract Classes (`04_InterfacesAndAbstractClasses`)
 * 📄 **Source Files:**
   * `04_InterfacesAndAbstractClasses/AbstractClass.cs`
   * `04_InterfacesAndAbstractClasses/InterfaceBasic.cs`
+  * `04_InterfacesAndAbstractClasses/CompositionOverInheritance.cs`
 
 * **Abstract Class (`abstract`):** Serves as a partial base template that cannot be instantiated directly (`new`). Mixes shared concrete methods and fields with unimplemented `abstract` methods that derived subclasses are forced to override.
 * **Interface (`interface`):** Defines a pure behavioral contract without instance fields. Classes and structs can implement multiple interfaces simultaneously, and explicit interface implementation resolves method name collisions.
-
-```csharp
-public interface IExportable
-{
-    void Export();
-}
-
-public abstract class ReportBase
-{
-    public string Title { get; }
-    protected ReportBase(string title) => Title = title;
-    public abstract void Generate();
-}
-
-public class FinancialReport : ReportBase, IExportable
-{
-    public FinancialReport(string title) : base(title) { }
-    public override void Generate() => Console.WriteLine($"Generating '{Title}'...");
-    public void Export() => Console.WriteLine($"Exporting '{Title}' to PDF.");
-}
-```
-
----
+* **Composition Over Inheritance ("Has-A" vs. "Is-A"):** Building complex functionality by injecting focused interface dependencies (`IBillingGateway`, `IReceiptNotifier`) into a class constructor rather than creating rigid, deep inheritance hierarchies.
 
 ## 2.5 Static & Custom Types (`05_StaticAndCustomTypes`)
 * 📄 **Source Files:**
   * `05_StaticAndCustomTypes/StaticAndSynthesis.cs`
   * `05_StaticAndCustomTypes/StructsAndEnums.cs`
+  * `05_StaticAndCustomTypes/Records.cs`
 
 * **Static Members (`static`):** Belong directly to the type rather than an object instance—ideal for stateless helper methods, shared counters, and configuration utilities.
 * **Structs (`struct`):** Lightweight value types allocated on the Stack (or inline within containing objects), copying data by value to minimize heap allocations and Garbage Collection overhead.
 * **Enums (`enum`):** Strongly-typed sets of named integral constants that replace magic numbers and improve code readability.
-
-```csharp
-public enum OrderStatus { Pending, Processing, Shipped, Delivered }
-
-public struct GeoCoordinate
-{
-    public double Latitude { get; }
-    public double Longitude { get; }
-    public GeoCoordinate(double lat, double lon) => (Latitude, Longitude) = (lat, lon);
-}
-```
-
----
+* **Records (`record`):** Immutable reference (or value) data models featuring automatic value-based equality, readable `ToString()` formatting, and non-destructive copying via `with` expressions.
 
 ## 2.6 Collections, Error Handling & LINQ
 

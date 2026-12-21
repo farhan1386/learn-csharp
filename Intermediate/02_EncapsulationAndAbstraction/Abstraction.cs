@@ -9,6 +9,9 @@ namespace Intermediate._02_EncapsulationAndAbstraction
             IMessageSender emailSender = new EmailNotification();
             emailSender.SendMessage("Hello Farhan! Welcome to Phase 2.");
 
+            IMessageSender smsSender = new SmsNotification();
+            smsSender.SendMessage("Your OTP is 482910.");
+
             Console.WriteLine();
 
             PaymentProcessor payment = new UpiPayment();
@@ -32,6 +35,15 @@ namespace Intermediate._02_EncapsulationAndAbstraction
         }
     }
 
+    public class SmsNotification : IMessageSender
+    {
+        public void SendMessage(string message)
+        {
+            Console.WriteLine("[SMS Notification] Connecting to telecom gateway...");
+            Console.WriteLine($"[SMS Sent] Content: {message}");
+        }
+    }
+
     public abstract class PaymentProcessor
     {
         private void ValidateAmount(decimal amount)
@@ -39,7 +51,7 @@ namespace Intermediate._02_EncapsulationAndAbstraction
             if (amount <= 0)
                 throw new ArgumentException("Payment amount must be greater than zero.");
 
-            Console.WriteLine($"[System] Validating payment amount: ?{amount}");
+            Console.WriteLine($"[System] Validating payment amount: INR {amount:N2}");
         }
 
         public abstract void ExecutePayment(decimal amount);
@@ -55,7 +67,7 @@ namespace Intermediate._02_EncapsulationAndAbstraction
     {
         public override void ExecutePayment(decimal amount)
         {
-            Console.WriteLine($"[UPI Payment] Initiating mobile secure gateway transaction of ?{amount}...");
+            Console.WriteLine($"[UPI Payment] Initiating mobile secure gateway transaction of INR {amount:N2}...");
             Console.WriteLine("[Success] Payment captured via Virtual Payment Address (VPA).");
         }
     }

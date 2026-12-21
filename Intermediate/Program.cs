@@ -32,14 +32,17 @@ namespace Intermediate
                 new(Polymorphism.Run, "Polymorphism", "03. Inheritance & Polymorphism"),
                 new(MethodOverloading.Run, "Method Overloading", "03. Inheritance & Polymorphism"),
                 new(MethodOverriding.Run, "Method Overriding", "03. Inheritance & Polymorphism"),
+                new(MethodHiding.Run, "Method Hiding", "03. Inheritance & Polymorphism"),
 
                 // 04. Interfaces & Abstract Classes
                 new(AbstractClass.Run, "Abstract Class", "04. Interfaces & Abstract Classes"),
                 new(InterfaceBasic.Run, "Interface Basic", "04. Interfaces & Abstract Classes"),
+                new(CompositionOverInheritance.Run, "Composition Over Inheritance", "04. Interfaces & Abstract Classes"),
 
                 // 05. Static & Custom Types
                 new(StaticAndSynthesis.Run, "Static & Synthesis", "05. Static & Custom Types"),
-                new(StructsAndEnums.Run, "Structs & Enums", "05. Static & Custom Types")
+                new(StructsAndEnums.Run, "Structs & Enums", "05. Static & Custom Types"),
+                new(Records.Run, "Records", "05. Static & Custom Types")
             };
 
             bool keepRunningWorkspace = true;
