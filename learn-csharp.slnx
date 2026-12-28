@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/01_Basic/">
+    <Project Path="Basic/Basic.csproj" />
+  </Folder>
+  <Folder Name="/02_Intermediate/">
+    <Project Path="Intermediate/Intermediate.csproj" />
+  </Folder>
+  <Folder Name="/03_Advanced/">
+    <Project Path="Advanced/Advanced.csproj" />
+  </Folder>
+  <Folder Name="/04_SolidPrinciples/">
+    <Project Path="SolidPrinciples/SolidPrinciples.csproj" />
+  </Folder>
+  <Folder Name="/05_DesignPatterns/">
+    <Project Path="DesignPatterns/DesignPatterns.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+  </Folder>
+</Solution>
